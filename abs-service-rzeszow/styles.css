@@ -424,7 +424,7 @@ em { font-style: italic; }
 .galeria { display: grid; gap: clamp(0.6rem, 1.2vw, 1rem); grid-template-columns: repeat(2, 1fr); }
 .galeria__el { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-img); background: var(--bg-alt); }
 .galeria__el img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 1; filter: var(--img-filter); transition: transform 1.2s var(--ease); }
-.galeria__el:hover img { transform: scale(1.04); }
+.galeria__el:hover img { transform: scale(1.03); }
 .galeria__el figcaption:empty { display: none; }
 .galeria__el figcaption {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem 0.9rem;
@@ -717,3 +717,76 @@ body { background: var(--bg); }
 .stopka__marka .logo__img { height: clamp(56px, 6vw, 84px); }
 .stopka__haslo { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .stopka { border-top: 1px solid var(--line); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Poprawki po kontroli nr 1 (Inspektor) – 8.12.2026
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* Pasek informujący, że to propozycja (nad nagłówkiem, przewija się razem ze stroną) */
+:root { --pasek-prop-h: 34px; }
+.pasek-propozycja {
+  background: #1a1a1e; color: #d9d7d2;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8rem; line-height: 1.35; letter-spacing: 0.01em;
+  text-align: center;
+}
+.pasek-propozycja p { width: min(var(--kontener), 100% - 2 * var(--gutter)); margin-inline: auto; padding-block: 0.45rem; }
+@media (max-width: 899px) { .pasek-propozycja { font-size: 0.74rem; } .pasek-propozycja p { padding-block: 0.4rem; } }
+
+/* Hero: etykieta – „· Rzeszów” nie łamie się osobno z kropką na początku linii */
+.hero__etykieta-miasto { white-space: nowrap; }
+
+/* Hero: zdjęcie w rozmiarze nie większym niż oryginał (640 px), kadr bez ciemnego przodu auta */
+.hero__media { max-width: 640px; }
+.hero__media img { aspect-ratio: 640 / 392; object-position: center; }
+.hero__fakty a { text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.hero__fakty a:hover { color: var(--accent); border-color: var(--accent); }
+
+/* O firmie: zdjęcie budynku 515 px – nie powiększamy */
+.o-firmie__media { max-width: 515px; width: 100%; }
+
+/* Galeria warsztatu: 3 równe kolumny na desktopie/tablecie, bez pustych miejsc, kafle ≤ rozdzielczości zdjęć */
+.galeria--abs { grid-template-columns: 1fr; }
+.galeria--abs .galeria__el--duzy { grid-column: auto; grid-row: auto; }
+.galeria--abs .galeria__el img, .galeria--abs .galeria__el--duzy img { aspect-ratio: 4 / 3; }
+@media (min-width: 600px) and (max-width: 899px) {
+  .galeria--abs { grid-template-columns: repeat(2, minmax(0, 480px)); justify-content: start; }
+}
+@media (min-width: 900px) {
+  .galeria--abs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; max-width: 1320px; }
+  .galeria--abs .galeria__el--duzy { grid-column: auto; grid-row: auto; }
+  .galeria--abs .galeria__el img, .galeria--abs .galeria__el--duzy img { aspect-ratio: 4 / 3; height: auto; }
+}
+
+/* Kontakt: godziny – neutralna informacja */
+.godziny-info a { text-underline-offset: 0.2em; }
+
+/* Stopka: logo w rozmiarze natywnym (116×43) */
+.stopka__marka .logo__img { width: 116px; height: auto; }
+
+/* Mapa na telefonie: karta z adresem pod mapą, nie na niej */
+@media (max-width: 899px) {
+  .mapa { display: grid; }
+  .mapa__karta {
+    position: static; max-width: none; border: 0; border-top: 1px solid var(--line);
+    border-radius: 0; box-shadow: none; padding: 1rem 1.1rem 1.1rem;
+  }
+}
+/* Logo w nagłówku: wysokość dobrana tak, by szerokość ≤ 116 px (natywny rozmiar pliku) */
+.logo .logo__img { height: 43px; width: auto; }
+@media (max-width: 899px) { .logo .logo__img { height: 40px; } }
+@media (max-width: 420px) {
+  .hero__etykieta { font-size: 0.66rem; letter-spacing: 0.1em; gap: 0 0.4rem; flex-wrap: nowrap; }
+  .hero__etykieta .flaga { width: 18px; height: 12px; margin-right: 0; }
+}
+.hero__etykieta-tekst, .hero__etykieta-miasto { white-space: nowrap; }
+/* Czerwony blok za zdjęciem hero na telefonie nie wychodzi poza ekran */
+@media (max-width: 899px) {
+  [data-kierunek="grotesk"] .hero__media::before { inset: 8% 0 -4% 10%; }
+}
+/* Pasek propozycji wewnątrz przyklejonego nagłówka; menu mobilne zaczyna się pod całym nagłówkiem */
+.naglowek { height: auto; }
+.naglowek__wnetrze { height: var(--header-h); }
+@media (max-width: 899px) {
+  .nav { position: absolute; top: 100%; height: calc(100dvh - 100%); bottom: auto; }
+}
+.tel-nowrap { white-space: nowrap; }
