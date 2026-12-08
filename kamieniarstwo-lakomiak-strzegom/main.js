@@ -55,20 +55,16 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
-  /* Pokaz zdjęć w hero: płynne przenikanie (opacity), podpis i licznik */
+  /* Pokaz zdjęć w hero: płynne przenikanie (opacity). Podpis i licznik są WEWNĄTRZ każdego slajdu,
+     więc przenikają razem ze zdjęciem – podpis zawsze odpowiada widocznemu zdjęciu. */
   var slider = document.querySelector('[data-slider]');
   if (slider) {
     var slides = slider.querySelectorAll('.slide');
-    var cap = slider.querySelector('[data-podpis]');
-    var cnt = slider.querySelector('[data-licznik]');
     var idx = 0, timer = null;
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     function show(n) {
       slides[idx].classList.remove('is-active');
       idx = (n + slides.length) % slides.length;
       slides[idx].classList.add('is-active');
-      if (cap) cap.textContent = slides[idx].getAttribute('data-podpis') || '';
-      if (cnt) cnt.textContent = pad(idx + 1) + ' / ' + pad(slides.length);
     }
     function start() { if (!reduce && !timer) timer = setInterval(function () { show(idx + 1); }, 5500); }
     function stop() { clearInterval(timer); timer = null; }

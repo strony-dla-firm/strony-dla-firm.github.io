@@ -63,7 +63,7 @@
     <section class="hero" id="top" aria-labelledby="hero-tytul">
       <div class="kontener hero__siatka">
         <div class="hero__tresc">
-          <p class="etykieta" data-reveal>Zakład kamieniarski <span aria-hidden="true">·</span> Kostrza k. Strzegomia</p>
+          <p class="etykieta" data-reveal><span class="et-dl">Zakład kamieniarski <span aria-hidden="true">·</span> </span>Kostrza k. Strzegomia</p>
           <h1 class="hero__tytul" id="hero-tytul" data-reveal style="--d:80ms">Rzeźby z granitu <em>na zamówienie</em></h1>
           <p class="hero__lead" data-reveal style="--d:160ms">Kwietniki, fontanny, figurki zwierząt i kostka granitowa z kamienia naturalnego. Wykonujemy każdy projekt klienta, a gotowe wyroby dostarczamy w każde miejsce w Polsce.</p>
           <div class="hero__cta" data-reveal style="--d:240ms">
@@ -83,12 +83,23 @@
         <div class="hero__zdjecia" data-reveal style="--d:200ms">
           <div class="slider" data-slider aria-roledescription="pokaz zdjęć" aria-label="Zdjęcia wyrobów zakładu">
             <div class="slider__ramka">
-              <img class="slide is-active kb kb--1" src="img/delfin22.webp" width="350" height="263" alt="Delfin z szarego, polerowanego granitu" data-podpis="Delfin szary polerowany" fetchpriority="high" decoding="async">
-              <img class="slide kb kb--2" src="img/niedzwiedz.webp" width="350" height="263" alt="Niedźwiedź z granitu" data-podpis="Niedźwiedź" decoding="async">
-              <img class="slide kb kb--3" src="img/orzel66.webp" width="350" height="263" alt="Orzeł z granitu" data-podpis="Orzeł" decoding="async">
-              <img class="slide kb kb--4" src="img/zolw88.webp" width="350" height="263" alt="Żółw z granitu" data-podpis="Żółw" decoding="async">
+              <figure class="slide is-active">
+                <div class="slide__foto"><img class="kb kb--1" src="img/delfin22.webp" width="350" height="263" alt="Delfin z szarego, polerowanego granitu" fetchpriority="high" decoding="async"></div>
+                <figcaption class="slide__podpis"><span class="slider__licznik">01 / 04</span><span>Delfin szary polerowany</span></figcaption>
+              </figure>
+              <figure class="slide">
+                <div class="slide__foto"><img class="kb kb--2" src="img/niedzwiedz.webp" width="350" height="263" alt="Niedźwiedź z granitu" decoding="async"></div>
+                <figcaption class="slide__podpis"><span class="slider__licznik">02 / 04</span><span>Niedźwiedź</span></figcaption>
+              </figure>
+              <figure class="slide">
+                <div class="slide__foto"><img class="kb kb--3" src="img/orzel66.webp" width="350" height="263" alt="Orzeł z granitu" decoding="async"></div>
+                <figcaption class="slide__podpis"><span class="slider__licznik">03 / 04</span><span>Orzeł</span></figcaption>
+              </figure>
+              <figure class="slide">
+                <div class="slide__foto"><img class="kb kb--4" src="img/zolw88.webp" width="350" height="263" alt="Żółw z granitu" decoding="async"></div>
+                <figcaption class="slide__podpis"><span class="slider__licznik">04 / 04</span><span>Żółw</span></figcaption>
+              </figure>
             </div>
-            <p class="slider__podpis"><span class="slider__licznik" data-licznik>01 / 04</span><span data-podpis>Delfin szary polerowany</span></p>
           </div>
           <div class="hero__male">
             <div class="ramka-kb"><img class="kb kb--5" src="img/fontanna11.webp" width="350" height="263" alt="Granitowa fontanna z kulą" decoding="async"></div>
