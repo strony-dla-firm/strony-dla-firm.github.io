@@ -134,13 +134,14 @@ h2{font-size:clamp(40px,5.4vw,76px);margin-bottom:26px}
 .detale .lead{margin-bottom:0}
 
 /* o firmie */
-.about__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,80px);align-items:center}
+.about__grid{display:grid;grid-template-columns:.62fr 1.5fr .95fr;gap:clamp(28px,3.5vw,56px);align-items:start}
+.about__txt{display:contents}
 .about__img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;box-shadow:0 40px 70px -40px rgba(23,17,13,.5)}
 .about__img img{width:100%;height:100%;object-fit:cover}
-.about__txt{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,7vw,110px);align-items:start}
-.about__txt .eyebrow,.about__txt h2{grid-column:1}
-.about__txt p,.about__txt .values{grid-column:2}
-.about__txt p:nth-of-type(2){grid-row:2}
+.about__head{grid-column:2;grid-row:1}
+.about__txt p,.about__txt .values{grid-column:3}
+
+.about__img{grid-column:1;grid-row:1 / span 4}
 .about__txt p{color:var(--muted);margin-bottom:18px;max-width:54ch}
 .values{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 14px}
 .values li{border:1px solid var(--accent-d);color:var(--accent-d);border-radius:100px;padding:10px 20px;font:500 20px/1 var(--display);transition:background .3s,color .3s}
@@ -242,4 +243,9 @@ a.crow:hover strong{color:var(--accent)}
   .detale__b{max-width:100%}
   .about__txt{grid-template-columns:1fr}
   .about__txt .eyebrow,.about__txt h2,.about__txt p,.about__txt p:nth-of-type(2),.about__txt .values{grid-column:1;grid-row:auto}
+}
+
+@media (max-width:1000px){
+  .about__txt{display:block}
+  .about__txt .eyebrow,.about__txt h2,.about__txt p,.about__txt .values{grid-column:auto}
 }
