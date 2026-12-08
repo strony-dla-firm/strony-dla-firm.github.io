@@ -749,7 +749,7 @@ body { background: var(--bg); }
 .galeria--abs .galeria__el--duzy { grid-column: auto; grid-row: auto; }
 .galeria--abs .galeria__el img, .galeria--abs .galeria__el--duzy img { aspect-ratio: 4 / 3; }
 @media (min-width: 600px) and (max-width: 899px) {
-  .galeria--abs { grid-template-columns: repeat(2, minmax(0, 480px)); justify-content: start; }
+  .galeria--abs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 900px) {
   .galeria--abs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; max-width: 1320px; }
@@ -790,3 +790,5 @@ body { background: var(--bg); }
   .nav { position: absolute; top: 100%; height: calc(100dvh - 100%); bottom: auto; }
 }
 .tel-nowrap { white-space: nowrap; }
+
+.pasek-propozycja p { text-wrap: balance; }
