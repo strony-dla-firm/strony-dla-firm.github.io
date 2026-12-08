@@ -1,0 +1,719 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   KIT – style. Struktura:
+   1. Fonty (@font-face, font-display: swap)
+   2. Tokeny bazowe (:root)
+   3. Kierunki wizualne ([data-kierunek="..."]) – podmiana tokenów
+   4. Reset i baza
+   5. Komponenty (przyciski, etykiety, nagłówki sekcji)
+   6. Sekcje (nagłówek, hero, usługi, o firmie, galeria, opinie, proces, kontakt, stopka)
+   7. Pasek mobilny, animacje, prefers-reduced-motion
+   8. Warianty układu zależne od kierunku
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── 1. Fonty ─── */
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans-var.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-var.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-italic-var.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/manrope-var.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-garamond-var.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-garamond-italic-var.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-var.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-italic-var.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; src: url("fonts/familjen-grotesk-var.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-var.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+
+/* ─── 2. Tokeny bazowe (= kierunek "editorial") ─── */
+:root {
+  /* typografia */
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-leading: 0.98;
+  --display-style: normal;
+  --h1-size: clamp(2.9rem, 1.6rem + 5.6vw, 6.4rem);
+  --h2-size: clamp(2.2rem, 1.4rem + 3.2vw, 4.2rem);
+
+  /* kolory */
+  --bg: #f4f0e8;
+  --bg-alt: #ebe5d9;
+  --surface: #faf8f3;
+  --ink: #1b1916;
+  --muted: #5f594f;
+  --line: rgba(27, 25, 22, 0.14);
+  --line-strong: rgba(27, 25, 22, 0.32);
+  --accent: #23443a;
+  --accent-ink: #f4f0e8;       /* tekst na akcencie */
+  --accent-soft: #dfe6df;
+  --header-bg: rgba(244, 240, 232, 0.82);
+
+  /* kształty */
+  --radius-btn: 999px;
+  --radius-img: 4px;
+  --radius-card: 6px;
+  --img-filter: saturate(0.92) contrast(1.02);
+
+  /* rytm */
+  --kontener: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --sekcja-y: clamp(4.5rem, 3rem + 7vw, 9rem);
+  --header-h: 76px;
+
+  /* ruch */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.8s;
+}
+
+/* ─── 3. Kierunki wizualne ─── */
+
+/* Odważny grotesk – hydraulik, elektryk, budowlanka, warsztat */
+[data-kierunek="grotesk"] {
+  --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.035em;
+  --display-leading: 0.92;
+  --h1-size: clamp(3rem, 1.4rem + 5.6vw, 6.4rem);
+  --bg: #f2f0ea;
+  --bg-alt: #e6e3da;
+  --surface: #ffffff;
+  --ink: #14161c;
+  --muted: #4f525c;
+  --line: rgba(20, 22, 28, 0.14);
+  --line-strong: rgba(20, 22, 28, 0.4);
+  --accent: #1f3fd1;
+  --accent-ink: #ffffff;
+  --accent-soft: #dfe3fb;
+  --header-bg: rgba(242, 240, 234, 0.85);
+  --radius-btn: 10px;
+  --radius-img: 14px;
+  --radius-card: 16px;
+}
+
+/* Ciepłe rzemiosło – restauracja, piekarnia, kawiarnia, stolarz */
+[data-kierunek="rzemioslo"] {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --display-weight: 450;
+  --display-tracking: -0.02em;
+  --display-leading: 1;
+  --bg: #f6efe4;
+  --bg-alt: #efe3d2;
+  --surface: #fbf7f0;
+  --ink: #2a211b;
+  --muted: #6a5a4c;
+  --line: rgba(42, 33, 27, 0.14);
+  --line-strong: rgba(42, 33, 27, 0.34);
+  --accent: #9a4526;
+  --accent-ink: #fbf7f0;
+  --accent-soft: #f0dccb;
+  --header-bg: rgba(246, 239, 228, 0.85);
+  --radius-btn: 999px;
+  --radius-img: 28px;
+  --radius-card: 24px;
+  --img-filter: saturate(1.02) sepia(0.06);
+}
+
+/* Ciemny luksus – barber, salon premium, jubiler, hotel */
+[data-kierunek="luksus"] {
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.005em;
+  --display-leading: 1;
+  --h1-size: clamp(3.2rem, 1.6rem + 6.4vw, 7.4rem);
+  --h2-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.6rem);
+  --bg: #131210;
+  --bg-alt: #1b1916;
+  --surface: #1c1a17;
+  --ink: #f1e9dc;
+  --muted: #b3a99a;
+  --line: rgba(241, 233, 220, 0.14);
+  --line-strong: rgba(241, 233, 220, 0.34);
+  --accent: #c9a86a;
+  --accent-ink: #131210;
+  --accent-soft: #2a261f;
+  --header-bg: rgba(19, 18, 16, 0.8);
+  --radius-btn: 0px;
+  --radius-img: 0px;
+  --radius-card: 0px;
+  --img-filter: saturate(0.85) contrast(1.03) brightness(0.97);
+}
+
+/* Czysty kliniczny – dentysta, fizjoterapia, weterynarz, gabinet */
+[data-kierunek="kliniczny"] {
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.015em;
+  --display-leading: 1.02;
+  --bg: #f6f8f7;
+  --bg-alt: #e9efed;
+  --surface: #ffffff;
+  --ink: #16232a;
+  --muted: #4f6168;
+  --line: rgba(22, 35, 42, 0.12);
+  --line-strong: rgba(22, 35, 42, 0.3);
+  --accent: #1f6f6a;
+  --accent-ink: #ffffff;
+  --accent-soft: #d9e9e6;
+  --header-bg: rgba(246, 248, 247, 0.85);
+  --radius-btn: 999px;
+  --radius-img: 20px;
+  --radius-card: 20px;
+  --img-filter: saturate(0.9) brightness(1.03);
+}
+
+/* Miękkie studio – salon fryzjerski/kosmetyczny, florystyka */
+[data-kierunek="studio"] {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --display-weight: 380;
+  --display-tracking: -0.02em;
+  --display-leading: 1;
+  --bg: #f8f2ef;
+  --bg-alt: #f0e4df;
+  --surface: #fffbf9;
+  --ink: #2b2224;
+  --muted: #6b5b5e;
+  --line: rgba(43, 34, 36, 0.13);
+  --line-strong: rgba(43, 34, 36, 0.32);
+  --accent: #7d4a52;
+  --accent-ink: #fffbf9;
+  --accent-soft: #efdcd9;
+  --header-bg: rgba(248, 242, 239, 0.85);
+  --radius-btn: 999px;
+  --radius-img: 999px 999px 18px 18px;  /* motyw łuku */
+  --radius-card: 22px;
+}
+
+/* ─── 4. Reset i baza ─── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  line-height: 1.65;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, picture, svg, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+button, input, textarea { font: inherit; color: inherit; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.kontener { width: min(var(--kontener), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--ink); color: var(--bg); padding: 0.75rem 1rem; border-radius: 6px; }
+.skip-link:focus { top: 1rem; }
+.ikona { width: 1.15em; height: 1.15em; flex: none; fill: currentColor; }
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+  font-style: var(--display-style);
+  text-wrap: balance;
+}
+em { font-style: italic; }
+
+/* ─── 5. Komponenty ─── */
+.etykieta {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted);
+}
+.etykieta__nr {
+  display: inline-grid; place-items: center;
+  min-width: 2.1rem; height: 1.6rem; padding-inline: 0.4rem;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  letter-spacing: 0.08em; font-size: 0.72rem; color: var(--ink);
+}
+
+.btn {
+  --btn-bg: transparent; --btn-fg: var(--ink); --btn-bd: var(--line-strong);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 52px; padding: 0.85rem 1.6rem;
+  border: 1px solid var(--btn-bd); border-radius: var(--radius-btn);
+  background: var(--btn-bg); color: var(--btn-fg);
+  font-weight: 600; font-size: 1rem; line-height: 1.2;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: transform 0.35s var(--ease), background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.btn .ikona { transition: transform 0.35s var(--ease); }
+.btn:hover .ikona { transform: translateX(4px); }
+.btn:active { transform: scale(0.98); }
+.btn--glowny { --btn-bg: var(--accent); --btn-fg: var(--accent-ink); --btn-bd: var(--accent); }
+.btn--glowny:hover { filter: brightness(1.08); }
+.btn--obrys:hover { --btn-bg: var(--ink); --btn-fg: var(--bg); --btn-bd: var(--ink); }
+.btn--tekst { border-color: transparent; padding-inline: 0.4rem; position: relative; }
+.btn--tekst::after { content: ""; position: absolute; left: 0.4rem; right: 0.4rem; bottom: 0.7rem; height: 1px; background: currentColor; transform-origin: right; transition: transform 0.45s var(--ease); }
+.btn--tekst:hover::after { transform: scaleX(0.35); transform-origin: left; }
+.btn--maly { min-height: 44px; padding: 0.55rem 1.1rem; font-size: 0.95rem; }
+.btn--pelny { width: 100%; }
+
+.sekcja { padding-block: var(--sekcja-y); }
+.sekcja__naglowek { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem); max-width: 52rem; }
+.sekcja__naglowek--rzad { max-width: none; }
+.sekcja__tytul { font-size: var(--h2-size); }
+.sekcja__opis { color: var(--muted); max-width: 36rem; font-size: 1.05em; }
+@media (min-width: 900px) {
+  .sekcja__naglowek--rzad { grid-template-columns: 1.4fr 1fr; align-items: end; gap: 3rem; }
+  .sekcja__naglowek--rzad .sekcja__opis { justify-self: end; }
+}
+.tekst-dlugi { display: grid; gap: 1rem; color: var(--muted); max-width: 38rem; }
+
+/* ─── 6. Sekcje ─── */
+
+/* Nagłówek strony */
+.naglowek {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--header-h);
+  transition: background-color 0.3s, box-shadow 0.3s, border-color 0.3s;
+  border-bottom: 1px solid transparent;
+}
+.naglowek.is-scrolled {
+  background: var(--header-bg);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom-color: var(--line);
+}
+.naglowek__wnetrze { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.logo { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.35rem; letter-spacing: var(--display-tracking); }
+.logo__znak {
+  display: inline-grid; place-items: center; width: 2.3rem; height: 2.3rem;
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  font-size: 1.05rem; line-height: 1;
+}
+.naglowek__akcje { display: flex; align-items: center; gap: 0.75rem; }
+.nav__lista { display: flex; gap: clamp(1.25rem, 2.4vw, 2.5rem); }
+.nav__lista a { text-decoration: none; font-size: 0.98rem; font-weight: 500; position: relative; padding-block: 0.4rem; }
+.nav__lista a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.1rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.4s var(--ease); }
+.nav__lista a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav__telefon { display: none; }
+.hamburger { display: none; }
+
+@media (max-width: 899px) {
+  :root { --header-h: 68px; }
+  .hamburger {
+    display: inline-grid; place-items: center; width: 46px; height: 46px;
+    border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; cursor: pointer;
+  }
+  .hamburger__linie, .hamburger__linie::before, .hamburger__linie::after { display: block; width: 18px; height: 1.5px; background: var(--ink); transition: transform 0.35s var(--ease), opacity 0.2s; }
+  .hamburger__linie { position: relative; }
+  .hamburger__linie::before, .hamburger__linie::after { content: ""; position: absolute; left: 0; }
+  .hamburger__linie::before { top: -6px; }
+  .hamburger__linie::after { top: 6px; }
+  .hamburger[aria-expanded="true"] .hamburger__linie { background: transparent; }
+  .hamburger[aria-expanded="true"] .hamburger__linie::before { transform: translateY(6px) rotate(45deg); }
+  .hamburger[aria-expanded="true"] .hamburger__linie::after { transform: translateY(-6px) rotate(-45deg); }
+
+  .nav {
+    position: fixed; inset: var(--header-h) 0 0 0; z-index: 40;
+    background: var(--bg);
+    padding: 2rem var(--gutter) 7rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0.35s;
+  }
+  .nav.is-open { opacity: 1; visibility: visible; transform: none; }
+  .nav__lista { flex-direction: column; gap: 0.25rem; }
+  .nav__lista a { display: block; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(2.4rem, 10vw, 3.6rem); letter-spacing: var(--display-tracking); line-height: 1.15; padding-block: 0.35rem; border-bottom: 1px solid var(--line); }
+  .nav__telefon { display: inline-block; margin-top: 2rem; font-size: 1.4rem; font-weight: 600; text-decoration: none; }
+  .naglowek__tel { display: none; }
+  body.menu-open { overflow: hidden; }
+  body.menu-open .naglowek { background: var(--bg); }
+}
+
+/* Hero */
+.hero { position: relative; padding-block: clamp(1.5rem, 3vw, 3rem) clamp(3rem, 6vw, 6rem); }
+.hero__siatka { display: grid; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+.hero__tresc { display: grid; gap: clamp(1.25rem, 2vw, 1.75rem); justify-items: start; }
+.hero__tytul { font-size: var(--h1-size); max-width: 14ch; }
+.hero__lead { font-size: clamp(1.08rem, 1rem + 0.4vw, 1.3rem); color: var(--muted); max-width: 34rem; }
+.hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.5rem; }
+.hero__fakty {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem;
+  width: 100%; margin-top: clamp(1rem, 2vw, 2rem); padding-top: 1.5rem; border-top: 1px solid var(--line);
+}
+.hero__fakty li { display: grid; gap: 0.2rem; font-size: 0.98rem; }
+.hero__fakt-etykieta { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+.hero__media { position: relative; margin: 0; }
+.hero__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-img); filter: var(--img-filter); }
+.hero__karta {
+  position: absolute; left: clamp(-1.5rem, -2vw, -0.5rem); bottom: clamp(1rem, 3vw, 2.5rem);
+  display: grid; gap: 0.15rem;
+  background: var(--surface); color: var(--ink);
+  padding: 0.9rem 1.2rem; border-radius: var(--radius-card);
+  box-shadow: 0 20px 50px -25px rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  max-width: 80%;
+}
+.hero__karta-etykieta { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.hero__karta-tekst { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.2; }
+
+@media (min-width: 900px) {
+  .hero { min-height: calc(100svh - var(--header-h)); display: grid; align-items: center; }
+  .hero__siatka { grid-template-columns: 1.12fr 0.88fr; }
+  .hero__media img { max-height: calc(100svh - var(--header-h) - 5rem); }
+}
+@media (max-width: 899px) {
+  .hero__media img { aspect-ratio: 4 / 3; }
+  .hero__karta { left: 1rem; }
+  .hero__fakty { grid-template-columns: 1fr 1fr; }
+  .hero__fakty li:last-child { grid-column: 1 / -1; }
+}
+
+/* Usługi – redakcyjna lista wierszy */
+.uslugi { border-top: 1px solid var(--line); }
+.uslugi__lista { border-bottom: 1px solid var(--line); }
+.usluga {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem 1.25rem; align-items: start;
+  padding-block: clamp(1.5rem, 2.5vw, 2.4rem);
+  border-top: 1px solid var(--line);
+  position: relative;
+  transition: background-color 0.4s var(--ease);
+}
+.usluga__nr { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; color: var(--muted); padding-top: 0.6rem; min-width: 2rem; }
+.usluga__nazwa { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem); line-height: 1.08; transition: transform 0.5s var(--ease); }
+.usluga__opis { grid-column: 2; color: var(--muted); max-width: 40rem; }
+.usluga__link {
+  grid-column: 3; grid-row: 1 / span 2; align-self: center;
+  display: inline-grid; place-items: center; width: 52px; height: 52px;
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  transition: background-color 0.35s, color 0.35s, border-color 0.35s, transform 0.5s var(--ease);
+}
+.usluga__link:hover, .usluga:hover .usluga__link { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: rotate(45deg); }
+@media (min-width: 900px) {
+  .usluga { grid-template-columns: 5rem 1.1fr 1.3fr auto; align-items: center; }
+  .usluga__nr { padding-top: 0; }
+  .usluga__opis { grid-column: 3; }
+  .usluga__link { grid-column: 4; grid-row: 1; }
+  .usluga:hover .usluga__nazwa { transform: translateX(10px); }
+}
+
+/* O firmie */
+.o-firmie { background: var(--bg-alt); }
+.o-firmie__siatka { display: grid; gap: clamp(2rem, 4vw, 5rem); align-items: center; }
+.o-firmie__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-img); filter: var(--img-filter); }
+.o-firmie__tresc { display: grid; gap: 1.5rem; justify-items: start; }
+.cytat { margin-top: 0.5rem; padding-left: 1.5rem; border-left: 1px solid var(--line-strong); display: grid; gap: 0.6rem; }
+.cytat p { font-family: var(--font-display); font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); line-height: 1.25; font-style: italic; }
+.cytat footer { font-size: 0.9rem; color: var(--muted); }
+@media (min-width: 900px) {
+  .o-firmie__siatka { grid-template-columns: 0.9fr 1.1fr; }
+}
+
+/* Galeria – asymetryczna siatka (bento) */
+.galeria { display: grid; gap: clamp(0.6rem, 1.2vw, 1rem); grid-template-columns: repeat(2, 1fr); }
+.galeria__el { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-img); background: var(--bg-alt); }
+.galeria__el img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 1; filter: var(--img-filter); transition: transform 1.2s var(--ease); }
+.galeria__el:hover img { transform: scale(1.04); }
+.galeria__el figcaption:empty { display: none; }
+.galeria__el figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem 0.9rem;
+  color: #fff; font-size: 0.9rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+}
+.galeria__el--duzy { grid-column: 1 / -1; }
+.galeria__el--duzy img { aspect-ratio: 16 / 10; }
+@media (min-width: 900px) {
+  .galeria { grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(220px, 22vw, 320px); }
+  .galeria__el--duzy { grid-column: span 2; grid-row: span 2; }
+  .galeria__el img, .galeria__el--duzy img { aspect-ratio: auto; }
+}
+
+/* Opinie */
+.opinie__siatka { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+.opinia {
+  margin: 0; padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card);
+  display: grid; gap: 1.5rem; align-content: space-between;
+}
+.opinia blockquote p { font-family: var(--font-display); font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); line-height: 1.3; }
+.opinia figcaption { font-size: 0.92rem; color: var(--muted); }
+.opinia figcaption a { color: var(--ink); }
+@media (min-width: 900px) { .opinie__siatka { grid-template-columns: repeat(3, 1fr); } }
+
+/* Jak pracujemy */
+.proces { border-top: 1px solid var(--line); }
+.proces__lista { display: grid; gap: clamp(1.5rem, 3vw, 3rem); counter-reset: krok; }
+.krok { display: grid; gap: 0.9rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
+.krok__nr { font-family: var(--font-display); font-size: clamp(2.6rem, 2rem + 2.4vw, 4.2rem); line-height: 1; color: var(--accent); }
+.krok__tytul { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem); }
+.krok p { color: var(--muted); }
+@media (min-width: 900px) { .proces__lista { grid-template-columns: repeat(3, 1fr); } }
+
+/* Kontakt */
+.kontakt { background: var(--bg-alt); }
+.kontakt__siatka { display: grid; gap: clamp(2.5rem, 5vw, 5rem); }
+.kontakt__info { display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
+.kontakt__telefon {
+  font-family: var(--font-display); font-weight: var(--display-weight);
+  font-size: clamp(2.2rem, 1.4rem + 3.2vw, 4rem); letter-spacing: var(--display-tracking); line-height: 1;
+  text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 0.3rem;
+  transition: color 0.3s, border-color 0.3s;
+}
+.kontakt__telefon:hover { color: var(--accent); border-color: var(--accent); }
+.kontakt__dane { display: grid; gap: 1.5rem; width: 100%; margin-top: 0.5rem; }
+.kontakt__dane dt { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 0.3rem; }
+.godziny { border-collapse: collapse; width: 100%; max-width: 26rem; }
+.godziny th, .godziny td { text-align: left; font-weight: 400; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+.godziny td { text-align: right; font-variant-numeric: tabular-nums; }
+
+.kontakt__formularz-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: clamp(1.5rem, 3vw, 2.75rem); }
+.formularz { display: grid; gap: 1.1rem; }
+.formularz__tytul { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); margin-bottom: 0.25rem; }
+.pole { display: grid; gap: 0.4rem; }
+.pole label { font-size: 0.88rem; font-weight: 600; }
+.pole input, .pole textarea {
+  width: 100%; padding: 0.85rem 1rem; min-height: 52px;
+  background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: min(var(--radius-card), 12px);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.pole textarea { resize: vertical; min-height: 120px; }
+.pole input:focus, .pole textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.pole .blad { border-color: #b3261e; }
+.formularz__info, .formularz__status { font-size: 0.88rem; color: var(--muted); }
+.formularz__status:empty { display: none; }
+/* minmax(0,…) – żeby długi napis w przycisku (nowrap) nie rozszerzał kolumny poza ekran */
+.kontakt__siatka { grid-template-columns: minmax(0, 1fr); }
+.kontakt__siatka > *, .o-firmie__siatka > *, .hero__siatka > * { min-width: 0; }
+@media (min-width: 900px) { .kontakt__siatka { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 420px) { .formularz .btn { white-space: normal; text-align: center; } }
+
+.mapa { position: relative; margin-top: clamp(2.5rem, 5vw, 4.5rem); border-radius: var(--radius-img); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.mapa__iframe { width: 100%; height: clamp(300px, 40vw, 480px); border: 0; filter: grayscale(0.35) contrast(0.95); }
+[data-kierunek="luksus"] .mapa__iframe { filter: grayscale(1) invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9); }
+.mapa__karta {
+  position: absolute; left: clamp(0.75rem, 2vw, 1.5rem); bottom: clamp(0.75rem, 2vw, 1.5rem);
+  display: grid; gap: 0.35rem; justify-items: start;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-card);
+  padding: 1rem 1.25rem; max-width: calc(100% - 1.5rem);
+  box-shadow: 0 20px 50px -25px rgba(0, 0, 0, 0.45);
+}
+.mapa__karta-etykieta { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.mapa__karta-adres { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; }
+.mapa__link { margin-top: 0.35rem; font-size: 0.92rem; font-weight: 600; text-underline-offset: 0.25em; }
+.mapa__iframe { filter: grayscale(0.6) contrast(0.96); }
+
+/* Stopka */
+.stopka { padding-block: clamp(3rem, 5vw, 5rem) 2rem; border-top: 1px solid var(--line); }
+.pasek-mobilny ~ * {}
+.stopka__gora { display: grid; gap: 1.5rem; padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+.stopka__firma { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(3rem, 1.5rem + 8vw, 9rem); line-height: 0.95; letter-spacing: var(--display-tracking); overflow-wrap: anywhere; }
+.stopka__linki { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; color: var(--muted); }
+.stopka__linki a { text-decoration: none; }
+.stopka__linki a:hover { text-decoration: underline; }
+.stopka__dol { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+.stopka__propozycja { font-style: italic; }
+@media (min-width: 900px) { .stopka__gora { grid-template-columns: 1.5fr 1fr; align-items: end; } .stopka__linki { justify-content: flex-end; } }
+
+/* ─── 7. Pasek mobilny + animacje ─── */
+.pasek-mobilny { display: none; }
+@media (max-width: 899px) {
+  .pasek-mobilny {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.5rem;
+    padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--header-bg);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-top: 1px solid var(--line);
+    transform: translateY(110%); transition: transform 0.45s var(--ease);
+  }
+  .pasek-mobilny.is-visible { transform: none; }
+  .pasek-mobilny__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 50px; border-radius: var(--radius-btn);
+    border: 1px solid var(--line-strong); text-decoration: none; font-weight: 600;
+  }
+  .pasek-mobilny__btn--glowny { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  body.menu-open .pasek-mobilny { transform: translateY(110%); }
+}
+
+/* Reveal przy przewijaniu (IntersectionObserver w main.js dodaje .is-in) */
+.js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); transition-delay: var(--d, 0ms); }
+.js [data-reveal="skala"] { transform: translateY(20px) scale(0.975); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0ms !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ─── 8. Warianty układu zależne od kierunku ─── */
+
+/* grotesk: ciaśniejszy rytm hero, żeby fakty zmieściły się na pierwszym ekranie */
+[data-kierunek="grotesk"] .hero__tresc { gap: clamp(1rem, 1.6vw, 1.4rem); }
+[data-kierunek="grotesk"] .hero__fakty { margin-top: 0.5rem; }
+
+
+/* grotesk: hero z mocnym blokiem koloru pod zdjęciem, numeracja usług w kolorze akcentu */
+[data-kierunek="grotesk"] .hero__media::before {
+  content: ""; position: absolute; inset: 8% -6% -5% 12%;
+  background: var(--accent); border-radius: var(--radius-img); z-index: -1;
+}
+[data-kierunek="grotesk"] .hero__media { z-index: 0; }
+[data-kierunek="grotesk"] .usluga__nr { color: var(--accent); }
+[data-kierunek="grotesk"] .hero__tytul { text-transform: none; }
+
+/* rzemiosło + studio: zaokrąglone, „miękkie” zdjęcia */
+[data-kierunek="rzemioslo"] .galeria__el,
+[data-kierunek="studio"] .galeria__el { border-radius: 22px; }
+
+/* luksus: hero pełnoekranowe ze zdjęciem w tle i tekstem na wierzchu */
+@media (min-width: 900px) {
+  [data-kierunek="luksus"] .hero { padding: 0; min-height: calc(100svh - var(--header-h)); }
+  [data-kierunek="luksus"] .hero__siatka { position: relative; width: 100%; max-width: none; min-height: calc(100svh - var(--header-h)); grid-template-columns: 1fr; padding-inline: max(var(--gutter), calc((100% - var(--kontener)) / 2)); }
+  [data-kierunek="luksus"] .hero__media { position: absolute; inset: 0; z-index: 0; }
+  [data-kierunek="luksus"] .hero__media picture, [data-kierunek="luksus"] .hero__media img { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: cover; object-position: center 40%; border-radius: 0; }
+  [data-kierunek="luksus"] .hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(19, 18, 16, 0.92) 0%, rgba(19, 18, 16, 0.7) 45%, rgba(19, 18, 16, 0.25) 100%); }
+  [data-kierunek="luksus"] .hero__tresc { position: relative; z-index: 1; max-width: 46rem; padding-block: 4rem; }
+  [data-kierunek="luksus"] .hero__karta { display: none; }
+  [data-kierunek="luksus"] .btn--tekst { color: var(--ink); }
+}
+[data-kierunek="luksus"] .etykieta { color: var(--accent); }
+[data-kierunek="luksus"] .logo__znak { border-radius: 0; }
+
+/* kliniczny: spokojne, jasne karty usług w siatce zamiast listy wierszy */
+@media (min-width: 900px) {
+  [data-kierunek="kliniczny"] .uslugi__lista { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; border-bottom: 0; }
+  [data-kierunek="kliniczny"] .usluga {
+    grid-template-columns: auto 1fr auto; grid-template-rows: auto auto;
+    padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface);
+  }
+  [data-kierunek="kliniczny"] .usluga__opis { grid-column: 2 / 3; }
+  [data-kierunek="kliniczny"] .usluga__link { grid-column: 3; grid-row: 1 / span 2; }
+  [data-kierunek="kliniczny"] .usluga:hover .usluga__nazwa { transform: none; }
+}
+
+/* studio: łuk na zdjęciu hero */
+[data-kierunek="studio"] .hero__media img { border-radius: 999px 999px 20px 20px; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ABS SERVICE – wariant ciemny, techniczny (na bazie kierunku „grotesk”).
+   Akcent: czerwień z logo firmy (#ff0000 → nieco głębszy #ff2a22 dla kontrastu).
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-kierunek="grotesk"] {
+  --bg: #0b0b0d;
+  --bg-alt: #121215;
+  --surface: #16161a;
+  --ink: #f2f0ec;
+  --muted: #a6a5a1;
+  --line: rgba(242, 240, 236, 0.12);
+  --line-strong: rgba(242, 240, 236, 0.32);
+  --accent: #e8110a;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(232, 17, 10, 0.16);
+  --header-bg: rgba(11, 11, 13, 0.82);
+  --radius-btn: 4px;
+  --radius-img: 6px;
+  --radius-card: 6px;
+  --img-filter: saturate(0.9) contrast(1.04);
+  color-scheme: dark;
+}
+body { background: var(--bg); }
+::selection { background: var(--accent); color: #fff; }
+
+/* Logo firmy */
+.logo__img { display: block; width: auto; height: 46px; }
+@media (max-width: 899px) { .logo__img { height: 40px; } }
+
+/* Flaga FR – subtelny akcent przy etykiecie hero */
+.flaga { display: inline-flex; width: 22px; height: 14px; border-radius: 2px; overflow: hidden; vertical-align: -2px; margin-right: 0.35rem; box-shadow: 0 0 0 1px rgba(255,255,255,0.18); }
+.flaga i { flex: 1; }
+.flaga i:nth-child(1) { background: #0055a4; }
+.flaga i:nth-child(2) { background: #ffffff; }
+.flaga i:nth-child(3) { background: #ef4135; }
+
+.akcent { color: var(--accent); }
+.hero__tytul { max-width: 12ch; }
+.hero__etykieta { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 0.5rem; }
+
+/* Hero: zdjęcie panoramiczne (źródło 640 px – nie powiększamy ponad rozdzielczość) */
+.hero__media img { aspect-ratio: 4 / 3; object-position: center 55%; }
+@media (min-width: 900px) {
+  .hero__siatka { grid-template-columns: 1.15fr 0.85fr; }
+  .hero__media { max-width: 560px; justify-self: end; width: 100%; }
+  .hero__media::before { content: ""; position: absolute; inset: 6% -4% -4% 8%; border: 1px solid var(--accent); border-radius: var(--radius-img); z-index: -1; opacity: 0.9; }
+  .hero__media { z-index: 0; }
+}
+.hero__karta { background: var(--surface); border-color: var(--line-strong); box-shadow: 0 20px 50px -25px rgba(0,0,0,0.8); }
+
+/* Pasek marek */
+.marki { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-alt); }
+.marki__wnetrze { display: flex; align-items: center; gap: 1rem 2.5rem; padding-block: clamp(1.1rem, 2vw, 1.6rem); flex-wrap: wrap; }
+.marki__etykieta { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.marki__lista { display: flex; gap: clamp(1.25rem, 4vw, 3.5rem); align-items: center; }
+.marki__lista li { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 1rem + 2.2vw, 2.6rem); letter-spacing: -0.03em; text-transform: uppercase; line-height: 1; position: relative; }
+.marki__lista li + li::before { content: ""; position: absolute; left: calc(clamp(1.25rem, 4vw, 3.5rem) / -2 - 3px); top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); transform: translateY(-50%); }
+.marki__dopisek { margin-left: auto; color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 899px) { .marki__dopisek { margin-left: 0; width: 100%; } }
+
+/* Usługi – dwie kolumny na desktopie */
+@media (min-width: 900px) {
+  .uslugi__lista--dwie { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 4vw, 4.5rem); }
+  .uslugi__lista--dwie .usluga { grid-template-columns: 3.2rem 1fr auto; }
+  .uslugi__lista--dwie .usluga__link { grid-column: 3; }
+  .uslugi__lista--dwie .usluga--szeroka { grid-column: 1 / -1; grid-template-columns: 3.2rem 1fr 1.2fr auto; }
+  .uslugi__lista--dwie .usluga--szeroka .usluga__opis { grid-column: 3; }
+  .uslugi__lista--dwie .usluga--szeroka .usluga__link { grid-column: 4; }
+  .uslugi__lista--dwie .usluga:nth-child(2) { border-top-color: var(--line); }
+}
+.uslugi__lista--dwie .usluga__nazwa { font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.1rem); }
+.usluga__nr { color: var(--accent); }
+
+/* Sprzedaż */
+.sprzedaz { margin-top: clamp(2.5rem, 5vw, 4.5rem); display: grid; gap: 1.5rem 3rem; padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--bg-alt); }
+.sprzedaz__opis { margin-top: 0.6rem; color: var(--muted); max-width: 26rem; }
+.sprzedaz__lista { display: flex; flex-wrap: wrap; gap: 0.6rem; align-content: start; }
+.sprzedaz__lista li { padding: 0.55rem 1rem; border: 1px solid var(--line-strong); border-radius: 999px; font-weight: 500; font-size: 0.98rem; }
+@media (min-width: 900px) { .sprzedaz { grid-template-columns: 0.8fr 1.2fr; align-items: center; } }
+
+/* O firmie */
+.o-firmie__media img { aspect-ratio: 515 / 462; }
+.zaplecze { width: 100%; display: grid; gap: 1rem; margin-top: 0.5rem; }
+.zaplecze__lista { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.zaplecze__lista li { display: flex; gap: 1.25rem; align-items: baseline; padding-block: 0.9rem; border-bottom: 1px solid var(--line); font-size: 1.08rem; }
+.zaplecze__lista li span { font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent); font-weight: 600; min-width: 1.6rem; }
+@media (min-width: 560px) { .zaplecze__lista { grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+
+/* Galeria warsztatu – bento: 1 duże + 2 małe */
+@media (min-width: 900px) {
+  .galeria--abs { grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(300px, 30vw, 440px); }
+  .galeria--abs .galeria__el--duzy { grid-column: span 2; grid-row: span 1; }
+}
+
+/* Kontakt */
+.kontakt__telefony { display: grid; gap: 0.9rem; margin-top: 0.5rem; }
+.kontakt__telefony li { display: grid; gap: 0.1rem; }
+.kontakt__tel-etykieta { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.kontakt__telefon { text-decoration: none; }
+.kontakt__telefon--mniejszy { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem) !important; }
+.kontakt__formularz-box { background: var(--surface); }
+
+/* Stopka */
+.stopka__marka { display: grid; gap: 0.8rem; justify-items: start; }
+.stopka__marka .logo__img { height: clamp(56px, 6vw, 84px); }
+.stopka__haslo { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.stopka { border-top: 1px solid var(--line); }

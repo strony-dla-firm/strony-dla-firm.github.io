@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pl" data-kierunek="grotesk">
+<!--
+  Propozycja nowej strony: ABS SERVICE Sp. z o.o. – Serwis samochodów francuskich, Rzeszów.
+  Baza: kit/ (kierunek „grotesk”), wariant ciemny z czerwienią z logo firmy (patrz koniec styles.css).
+  Treści: wyłącznie z obecnej strony absservice.pl (tresc.md). Zdjęcia: z galerii firmy na absservice.pl.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ABS SERVICE – Serwis samochodów francuskich Rzeszów | propozycja nowej strony</title>
+  <meta name="description" content="ABS SERVICE w Rzeszowie specjalizuje się w obsłudze serwisowej samochodów francuskich: Peugeot, Citroën, Renault. Naprawy, przeglądy, diagnostyka komputerowa, części i akcesoria. ul. Nowowiejska 1.">
+  <meta name="theme-color" content="#0b0b0d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="ABS SERVICE – Serwis samochodów francuskich, Rzeszów">
+  <meta property="og:description" content="Propozycja nowej strony: naprawy, przeglądy i diagnostyka samochodów Renault, Peugeot i Citroën przy ul. Nowowiejskiej 1 w Rzeszowie.">
+  <meta property="og:url" content="https://strony-dla-firm.github.io/abs-service-rzeszow/">
+  <meta property="og:image" content="https://strony-dla-firm.github.io/abs-service-rzeszow/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/favicon.svg">
+
+  <link rel="preload" href="fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+  <!-- ═══════════ NAGŁÓWEK ═══════════ -->
+  <header class="naglowek" data-naglowek>
+    <div class="kontener naglowek__wnetrze">
+      <a class="logo" href="#top" aria-label="ABS SERVICE – strona główna">
+        <img class="logo__img" src="img/logo.png" alt="ABS SERVICE" width="116" height="43">
+      </a>
+
+      <nav class="nav" id="menu" aria-label="Menu główne" data-menu>
+        <ul class="nav__lista">
+          <li><a href="#uslugi">Usługi</a></li>
+          <li><a href="#o-firmie">O firmie</a></li>
+          <li><a href="#warsztat">Warsztat</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+        <a class="nav__telefon" href="tel:+48602367358">602 367 358</a>
+      </nav>
+
+      <div class="naglowek__akcje">
+        <a class="btn btn--maly btn--obrys naglowek__tel" href="tel:+48602367358">
+          <svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+          602 367 358
+        </a>
+        <button class="hamburger" type="button" aria-expanded="false" aria-controls="menu" data-hamburger>
+          <span class="hamburger__linie" aria-hidden="true"></span>
+          <span class="sr-only">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="tresc">
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="hero" id="top" aria-labelledby="hero-tytul">
+      <div class="kontener hero__siatka">
+        <div class="hero__tresc">
+          <p class="etykieta hero__etykieta" data-reveal><span class="flaga" aria-hidden="true"><i></i><i></i><i></i></span> Serwis samochodów francuskich <span aria-hidden="true">·</span> Rzeszów</p>
+          <h1 class="hero__tytul" id="hero-tytul" data-reveal style="--d:80ms">
+            Serwis samochodów <span class="akcent">francuskich.</span>
+          </h1>
+          <p class="hero__lead" data-reveal style="--d:160ms">Naprawy, przeglądy, akcesoria, części, diagnostyka komputerowa. Specjalizujemy się w obsłudze samochodów Peugeot, Citroën i Renault.</p>
+          <div class="hero__cta" data-reveal style="--d:240ms">
+            <a class="btn btn--glowny" href="tel:+48602367358">
+              Zadzwoń: 602 367 358
+              <svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--tekst" href="#kontakt">Napisz wiadomość</a>
+          </div>
+
+          <ul class="hero__fakty" data-reveal style="--d:320ms">
+            <li><span class="hero__fakt-etykieta">Marki</span><span>Renault · Peugeot · Citroën</span></li>
+            <li><span class="hero__fakt-etykieta">Godziny</span><span>Pn–Pt 8:00–16:00</span></li>
+            <li><span class="hero__fakt-etykieta">Adres</span><span>ul. Nowowiejska 1, Rzeszów</span></li>
+          </ul>
+        </div>
+
+        <figure class="hero__media" data-reveal="skala" style="--d:120ms">
+          <img src="img/stanowisko.webp" alt="Kanał najazdowy i stanowiska w warsztacie ABS SERVICE w Rzeszowie" width="640" height="480" fetchpriority="high" decoding="async">
+          <figcaption class="hero__karta">
+            <span class="hero__karta-etykieta">Rzeszów</span>
+            <span class="hero__karta-tekst">ul. Nowowiejska 1</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═══════════ PASEK MAREK ═══════════ -->
+    <div class="marki" aria-label="Obsługiwane marki">
+      <div class="kontener marki__wnetrze">
+        <span class="marki__etykieta">Specjalizacja</span>
+        <ul class="marki__lista">
+          <li>Renault</li>
+          <li>Peugeot</li>
+          <li>Citroën</li>
+        </ul>
+        <span class="marki__dopisek">oraz naprawy samochodów innych marek</span>
+      </div>
+    </div>
+
+    <!-- ═══════════ USŁUGI ═══════════ -->
+    <section class="sekcja uslugi" id="uslugi" aria-labelledby="uslugi-tytul">
+      <div class="kontener">
+        <div class="sekcja__naglowek" data-reveal>
+          <p class="etykieta"><span class="etykieta__nr">01</span> Usługi</p>
+          <h2 class="sekcja__tytul" id="uslugi-tytul">Zakres usług</h2>
+        </div>
+
+        <ol class="uslugi__lista uslugi__lista--dwie">
+          <li class="usluga" data-reveal><span class="usluga__nr" aria-hidden="true">01</span><h3 class="usluga__nazwa">Naprawy</h3><a class="usluga__link" href="tel:+48602367358" aria-label="Zapytaj o: Naprawy"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li class="usluga" data-reveal style="--d:40ms"><span class="usluga__nr" aria-hidden="true">02</span><h3 class="usluga__nazwa">Przeglądy</h3><a class="usluga__link" href="tel:+48602367358" aria-label="Zapytaj o: Przeglądy"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li class="usluga" data-reveal style="--d:80ms"><span class="usluga__nr" aria-hidden="true">03</span><h3 class="usluga__nazwa">Diagnostyka komputerowa</h3><a class="usluga__link" href="tel:+48602367358" aria-label="Zapytaj o: Diagnostyka komputerowa"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li class="usluga" data-reveal style="--d:120ms"><span class="usluga__nr" aria-hidden="true">04</span><h3 class="usluga__nazwa">Geometria zawieszenia</h3><a class="usluga__link" href="tel:+48602367358" aria-label="Zapytaj o: Geometria zawieszenia"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li class="usluga" data-reveal style="--d:40ms"><span class="usluga__nr" aria-hidden="true">05</span><h3 class="usluga__nazwa">Wymiana opon i wyważanie kół</h3><a class="usluga__link" href="tel:+48602367358" aria-label="Zapytaj o: Wymiana opon i wyważanie kół"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li class="usluga" data-reveal style="--d:80ms"><span class="usluga__nr" aria-hidden="true">06</span><h3 class="usluga__nazwa">Serwis i naprawa klimatyzacji</h3><a class="usluga__link" href="tel:+48602367358" aria-label="Zapytaj o: Serwis i naprawa klimatyzacji"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li class="usluga" data-reveal style="--d:120ms"><span class="usluga__nr" aria-hidden="true">07</span><h3 class="usluga__nazwa">Wymiana olejów i płynów eksploatacyjnych</h3><a class="usluga__link" href="tel:+48602367358" aria-label="Zapytaj o: Wymiana olejów i płynów eksploatacyjnych"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li class="usluga" data-reveal style="--d:160ms"><span class="usluga__nr" aria-hidden="true">08</span><h3 class="usluga__nazwa">Montaż i naprawa ogrzewań postojowych</h3><a class="usluga__link" href="tel:+48602367358" aria-label="Zapytaj o: Montaż i naprawa ogrzewań postojowych"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li class="usluga usluga--szeroka" data-reveal style="--d:160ms">
+            <span class="usluga__nr" aria-hidden="true">09</span>
+            <h3 class="usluga__nazwa">Elektronika samochodowa</h3>
+            <p class="usluga__opis">Montaż centralnych zamków, naprawa sterowników i inne.</p>
+            <a class="usluga__link" href="tel:+48602367358" aria-label="Zapytaj o: Elektronika samochodowa"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </li>
+        </ol>
+
+        <!-- Sprzedaż -->
+        <div class="sprzedaz" data-reveal>
+          <div class="sprzedaz__naglowek">
+            <p class="etykieta">Sprzedaż</p>
+            <p class="sprzedaz__opis">Oferujemy pełny asortyment części do samochodów francuskich.</p>
+          </div>
+          <ul class="sprzedaz__lista">
+            <li>Części samochodowe</li>
+            <li>Akcesoria</li>
+            <li>Płyny</li>
+            <li>Opony</li>
+            <li>Chodniki</li>
+            <li>Zapachy</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ O FIRMIE ═══════════ -->
+    <section class="sekcja o-firmie" id="o-firmie" aria-labelledby="o-firmie-tytul">
+      <div class="kontener o-firmie__siatka">
+        <figure class="o-firmie__media" data-reveal="skala">
+          <img src="img/budynek.webp" alt="Budynek warsztatu ABS SERVICE z szyldem firmy przy ul. Nowowiejskiej 1 w Rzeszowie" width="515" height="462" loading="lazy" decoding="async">
+        </figure>
+        <div class="o-firmie__tresc">
+          <p class="etykieta" data-reveal><span class="etykieta__nr">02</span> O firmie</p>
+          <h2 class="sekcja__tytul" id="o-firmie-tytul" data-reveal style="--d:60ms">Samochody to nasza pasja</h2>
+          <div class="tekst-dlugi" data-reveal style="--d:120ms">
+            <p>ABS SERVICE w Rzeszowie specjalizuje się w obsłudze serwisowej samochodów francuskich, tj. Peugeot, Citroën, Renault.</p>
+            <p>Klientom oferujemy zarówno fachowe usługi naszych mechaników, jak i części samochodowe, akcesoria, opony i oleje. Wykonujemy również naprawy samochodów innych marek.</p>
+          </div>
+
+          <div class="zaplecze" data-reveal style="--d:180ms">
+            <p class="etykieta">Nasze zaplecze techniczne to:</p>
+            <ul class="zaplecze__lista">
+              <li><span aria-hidden="true">01</span>Dwa stanowiska z podnośnikami</li>
+              <li><span aria-hidden="true">02</span>Kanał najazdowy</li>
+              <li><span aria-hidden="true">03</span>Trzy stanowiska płaskie</li>
+              <li><span aria-hidden="true">04</span>Linia diagnostyczna MAKHA do diagnostyki podwozia</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ WARSZTAT / GALERIA (zdjęcia z galerii firmy na absservice.pl) ═══════════ -->
+    <section class="sekcja realizacje" id="warsztat" aria-labelledby="warsztat-tytul">
+      <div class="kontener">
+        <div class="sekcja__naglowek sekcja__naglowek--rzad" data-reveal>
+          <div>
+            <p class="etykieta"><span class="etykieta__nr">03</span> Warsztat</p>
+            <h2 class="sekcja__tytul" id="warsztat-tytul">Nasz warsztat</h2>
+          </div>
+        </div>
+
+        <div class="galeria galeria--abs">
+          <figure class="galeria__el galeria__el--duzy" data-reveal="skala">
+            <img src="img/kanal.webp" alt="Kanał najazdowy w warsztacie ABS SERVICE" width="640" height="462" loading="lazy" decoding="async">
+            <figcaption>Kanał najazdowy</figcaption>
+          </figure>
+          <figure class="galeria__el" data-reveal="skala" style="--d:80ms">
+            <img src="img/podnosnik.webp" alt="Samochód Peugeot na podnośniku w warsztacie ABS SERVICE" width="480" height="600" loading="lazy" decoding="async">
+            <figcaption>Stanowisko z podnośnikiem</figcaption>
+          </figure>
+          <figure class="galeria__el" data-reveal="skala" style="--d:160ms">
+            <img src="img/hala.webp" alt="Hala serwisowa ABS SERVICE z samochodami Citroën" width="640" height="480" loading="lazy" decoding="async">
+            <figcaption>Hala serwisowa</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ KONTAKT + GODZINY + MAPA ═══════════ -->
+    <section class="sekcja kontakt" id="kontakt" aria-labelledby="kontakt-tytul">
+      <div class="kontener kontakt__siatka">
+        <div class="kontakt__info">
+          <p class="etykieta" data-reveal><span class="etykieta__nr">04</span> Kontakt</p>
+          <h2 class="sekcja__tytul kontakt__tytul" id="kontakt-tytul" data-reveal style="--d:60ms">Umów wizytę w serwisie</h2>
+
+          <ul class="kontakt__telefony" data-reveal style="--d:120ms">
+            <li><span class="kontakt__tel-etykieta">Tel. kom.</span><a class="kontakt__telefon" href="tel:+48602367358">602 367 358</a></li>
+            <li><span class="kontakt__tel-etykieta">Tel. kom.</span><a class="kontakt__telefon" href="tel:+48602367325">602 367 325</a></li>
+            <li><span class="kontakt__tel-etykieta">Tel./fax</span><a class="kontakt__telefon kontakt__telefon--mniejszy" href="tel:+48178547375">17 854 73 75</a></li>
+          </ul>
+
+          <dl class="kontakt__dane" data-reveal style="--d:160ms">
+            <div>
+              <dt>Adres</dt>
+              <dd>ABS SERVICE Sp. z o.o.<br>ul. Nowowiejska 1<br>35-326 Rzeszów</dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd><a href="mailto:abs@absservice.pl">abs@absservice.pl</a></dd>
+            </div>
+            <div>
+              <dt>Godziny otwarcia</dt>
+              <dd>
+                <table class="godziny">
+                  <tbody>
+                    <tr><th scope="row">Poniedziałek – piątek</th><td>8:00 – 16:00</td></tr>
+                    <tr><th scope="row">Sobota</th><td>nieczynne</td></tr>
+                  </tbody>
+                </table>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Formularz BEZ backendu: JS składa wiadomość i otwiera program pocztowy (mailto:). -->
+        <div class="kontakt__formularz-box" data-reveal style="--d:120ms">
+          <form class="formularz" data-formularz data-email="abs@absservice.pl" data-firma="ABS SERVICE" novalidate>
+            <h3 class="formularz__tytul">Napisz do nas</h3>
+            <div class="pole">
+              <label for="f-imie">Imię</label>
+              <input id="f-imie" name="imie" type="text" autocomplete="given-name" required>
+            </div>
+            <div class="pole">
+              <label for="f-kontakt">Telefon lub e-mail</label>
+              <input id="f-kontakt" name="kontakt" type="text" autocomplete="tel" required>
+            </div>
+            <div class="pole">
+              <label for="f-wiadomosc">Wiadomość</label>
+              <textarea id="f-wiadomosc" name="wiadomosc" rows="4" required></textarea>
+            </div>
+            <button class="btn btn--glowny btn--pelny" type="submit">
+              Wyślij wiadomość
+              <svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="formularz__info">Formularz otworzy Twój program pocztowy z gotową wiadomością – wyślesz ją jednym kliknięciem. Wolisz zadzwonić? <a href="tel:+48602367358">602 367 358</a></p>
+            <p class="formularz__status" role="status" aria-live="polite" data-status></p>
+            <noscript><p class="formularz__info">Napisz bezpośrednio: <a href="mailto:abs@absservice.pl">abs@absservice.pl</a></p></noscript>
+          </form>
+        </div>
+      </div>
+
+      <!-- Mapa: embed OpenStreetMap. Współrzędne z Nominatim: 50.0142061, 22.0154936 (1, Nowowiejska, Rzeszów). -->
+      <div class="kontener">
+        <div class="mapa" data-reveal>
+          <iframe class="mapa__iframe" title="Mapa dojazdu: ABS SERVICE, ul. Nowowiejska 1, Rzeszów" src="https://www.openstreetmap.org/export/embed.html?bbox=22.007494%2C50.010206%2C22.023494%2C50.018206&amp;layer=mapnik&amp;marker=50.014206%2C22.015494" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="mapa__karta">
+            <span class="mapa__karta-etykieta">Dojazd</span>
+            <span class="mapa__karta-adres">ul. Nowowiejska 1, 35-326 Rzeszów</span>
+            <a class="mapa__link" href="https://www.google.com/maps/search/?api=1&amp;query=Nowowiejska%201%2C%2035-326%20Rzesz%C3%B3w" target="_blank" rel="noopener">Wyznacz trasę <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════ STOPKA ═══════════ -->
+  <footer class="stopka">
+    <div class="kontener">
+      <div class="stopka__gora">
+        <div class="stopka__marka">
+          <img class="logo__img" src="img/logo.png" alt="ABS SERVICE" width="116" height="43" loading="lazy">
+          <p class="stopka__haslo">Serwis samochodów francuskich</p>
+        </div>
+        <ul class="stopka__linki">
+          <li><a href="tel:+48602367358">602 367 358</a></li>
+          <li><a href="tel:+48602367325">602 367 325</a></li>
+          <li><a href="mailto:abs@absservice.pl">abs@absservice.pl</a></li>
+          <li>ul. Nowowiejska 1, 35-326 Rzeszów</li>
+        </ul>
+      </div>
+      <div class="stopka__dol">
+        <p>© 2026 ABS SERVICE Sp. z o.o.</p>
+        <p class="stopka__propozycja">Propozycja nowej strony przygotowana przez Filipa Wyrzykowskiego</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════ PRZYKLEJONY PASEK NA TELEFONIE ═══════════ -->
+  <div class="pasek-mobilny" data-pasek aria-label="Szybki kontakt">
+    <a class="pasek-mobilny__btn pasek-mobilny__btn--glowny" href="tel:+48602367358">
+      <svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+      Zadzwoń: 602 367 358
+    </a>
+    <a class="pasek-mobilny__btn" href="#kontakt">Napisz</a>
+  </div>
+</body>
+</html>
