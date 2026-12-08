@@ -20,6 +20,14 @@
     window.matchMedia('(min-width: 900px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   }
 
+  /* Wysokość góry strony (pasek podglądu + nagłówek) – menu mobilne zaczyna się pod nią */
+  var gora = document.querySelector('[data-naglowek]');
+  function ustawGore() { if (gora) document.documentElement.style.setProperty('--gora', gora.offsetHeight + 'px'); }
+  ustawGore();
+  window.addEventListener('resize', ustawGore);
+  window.addEventListener('orientationchange', ustawGore);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ustawGore);
+
   /* Nagłówek + pasek mobilny */
   var header = document.querySelector('[data-naglowek]');
   var bar = document.querySelector('[data-pasek]');
